@@ -1,0 +1,30 @@
+name: CI
+
+# Builds and tests ShxToolkit and the command-line tool. ShxToolkit.AutoCAD needs an installed AutoCAD
+# (2025 or later) to build, so it is built and packed on such a machine instead.
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 8.0.x
+      - name: Tests
+        run: dotnet test ShxToolkit.Tests/ShxToolkit.Tests.csproj -c Release
+      - name: Package
+        run: dotnet pack ShxToolkit/ShxToolkit.csproj -c Release -o artifacts -p:ContinuousIntegrationBuild=true
+      - uses: actions/upload-artifact@v7
+        if: matrix.os == 'windows-latest'
+        with:
+          name: packages
+          path: artifacts/

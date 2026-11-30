@@ -1,0 +1,23 @@
+<Project>
+
+  <!-- Version and package metadata shared by the projects of the SHX toolkit for .NET -->
+  <PropertyGroup>
+    <Version>1.0.0</Version>
+    <Authors>Tibor Váncza</Authors>
+    <Company>Tibor Váncza</Company>
+    <Copyright>Copyright (c) 2026 Tibor Váncza</Copyright>
+    <PackageLicenseExpression>MPL-2.0</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageProjectUrl>https://github.com/tibiv111/shxtoolkit-dotnet</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/tibiv111/shxtoolkit-dotnet</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageTags>AutoCAD;SHX;font;text;extents;CAD</PackageTags>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="$(MSBuildThisFileDirectory)README.md" Pack="true" PackagePath="\" Visible="false" />
+  </ItemGroup>
+
+</Project>

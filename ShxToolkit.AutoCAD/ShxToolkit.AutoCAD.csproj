@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- AutoCAD layer of the SHX toolkit: measures DBText, attribute definitions, attribute references and MText
+       of a drawing (open or read with ReadDwgFile) the way AutoCAD does. AutoCAD 2025 and later (.NET 8).
+       AutoCAD's managed DLLs are referenced from the install folder and never copied. -->
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
+    <LangVersion>12.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- AutoCAD's managed DLLs reference the Windows desktop assemblies (WindowsBase, System.Drawing) -->
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <PackageId>ShxToolkit.AutoCAD</PackageId>
+    <Product>ShxToolkit.AutoCAD</Product>
+    <Description>Measures AutoCAD text entities (DBText, attributes, MText) with SHX fonts the way AutoCAD does, in the open drawing and in drawings read with ReadDwgFile. For AutoCAD 2025 and later (.NET 8).</Description>
+    <PackageTags>$(PackageTags);plugin</PackageTags>
+    <AcadDir Condition="'$(AcadDir)' == ''">C:\Program Files\Autodesk\AutoCAD 2026</AcadDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ShxToolkit\ShxToolkit.csproj" />
+    <Reference Include="acdbmgd">
+      <HintPath>$(AcadDir)\acdbmgd.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="accoremgd">
+      <HintPath>$(AcadDir)\accoremgd.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <!-- One clear message instead of many missing-type errors when AutoCAD is not where AcadDir points -->
+  <Target Name="CheckAcadDir" BeforeTargets="ResolveAssemblyReferences" Condition="!Exists('$(AcadDir)\acdbmgd.dll')">
+    <Error Text="ShxToolkit.AutoCAD builds against AutoCAD 2025 or later, but '$(AcadDir)\acdbmgd.dll' does not exist. Set AcadDir to the AutoCAD folder, for example: dotnet build -p:AcadDir=&quot;C:\Program Files\Autodesk\AutoCAD 2025&quot;" />
+  </Target>
+
+</Project>

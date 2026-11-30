@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Reads AutoCAD .shx fonts and measures glyphs and text the way AutoCAD 2026 does.
+       netstandard2.0 with no package dependencies: usable from .NET Framework 4.8 and .NET 8 hosts. -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <LangVersion>12.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <Deterministic>true</Deterministic>
+    <PackageId>ShxToolkit</PackageId>
+    <Product>ShxToolkit</Product>
+    <Description>Reads AutoCAD .shx fonts (shapes, unifont, big font, extended big font) and measures glyphs and text with AutoCAD 2026's rules.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="ShxToolkit.Tests" />
+  </ItemGroup>
+
+  <!-- Windows' code-page tables (one compressed file per code page), read when a code page is first used -->
+  <ItemGroup>
+    <EmbeddedResource Include="CodePages\*.bin" LogicalName="ShxToolkit.CodePages.%(Filename)%(Extension)" />
+  </ItemGroup>
+
+</Project>
